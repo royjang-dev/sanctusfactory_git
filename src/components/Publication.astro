@@ -1,5 +1,4 @@
 ---
-import tagData from '../data/publication-tags.json';
 import { url } from '../lib/url.js';
 
 const { pub, number, letter } = Astro.props;
@@ -13,7 +12,7 @@ const main = pub.links?.PDF ?? pub.links?.Project ?? pub.links?.OpenReview;
 		{(badge || pub.tags) && (
 		<div class="mb-2 flex flex-wrap items-center gap-1.5">
 			{badge && <span class="chip bg-navy-900 text-white">{badge}</span>}
-			{pub.tags?.map((tag) => <span class="chip text-white" style={`background:${tagData.colors[tag] ?? '#334155'}`}>{tag}</span>)}
+			{pub.tags?.map((tag) => <span class="chip bg-navy-900 text-white">{tag}</span>)}
 		</div>
 		)}
 		<h3 class="font-semibold leading-snug text-slate-900">
