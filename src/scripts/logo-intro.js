@@ -1,31 +1,13 @@
-// Animated header logo. Over a light plotting grid a bow is drawn, the arrow flies along a curve and hits the target,
-// which bursts into random letters (A to Z). The burst opens the page, the letters link up like a network and then
-// stream into the header, where the U-AIM logo forms. Plays once per visit, on the first page that opens. A click on
-// the logo plays it again without the watermark. Drawn on a canvas over the page; clicks and scrolling go through it.
+// Logo animation for the first page of a visit. Over a light plotting grid a bow is drawn, the arrow flies along a
+// curve and hits the target, which bursts into random letters (A to Z). The burst opens the page, the letters link up
+// like a network and then stream into the header, where the U-AIM logo forms. Drawn on a canvas over the page; clicks
+// and scrolling go through it. A click on the logo plays the smaller animation in logo-click.js.
 //
 // This file is placed inside every page by lib/logo-intro.js and runs before the rest of the page is loaded. The page
 // loads behind the animation; if it needs longer than that, the bow stays drawn until the page is ready.
+// The shapes and helpers come from logo-shapes.js, which lib/logo-intro.js puts in front of this file.
 // `works` comes from lib/logo-intro.js: the newest publications and projects, shown as a watermark.
-//
-// Shapes are in the pixels of public/img/logo.png (725 x 295), so the last frame matches the image exactly.
-// If the logo image changes, update LOGO, RINGS, GLYPHS and the arrow shapes.
-const COLORS = { red: '#c00000', green: '#548235', blue: '#0070c0', black: '#000000' };
-const SLATE = '#64748b';
-const LOGO = { width: 725, x: 160, y: 135.5 }; // image width and centre of the target
-const RINGS = [['red', 114, 25.5], ['green', 63.5, 25]]; // colour, radius, line width
-const GLYPHS = [[312, 94], [414, 49], [463, 103], [577, 27], [621, 104]]; // U - A I M: x and width in the image
-const GLYPH_Y = 76;
-const GLYPH_H = 115;
 
-const SHOT_SCALE = 0.75; // the arrow is a little smaller next to the bow and target
-const SHOT_THICKNESS = SHOT_SCALE * 0.72; // and slimmer than the one in the logo
-const NOCK = 165 * SHOT_SCALE; // from the middle of the arrow to the string
-const TIP = 194.5 * SHOT_SCALE; // from the middle of the arrow to its tip
-const GRIP = 262; // positions along the axis of the bow
-const STRING_REST = 165;
-const STRING_DRAWN = 15;
-const AIM = -Math.PI / 4; // the bow and the launch point up to the right, like the arrow in the logo
-const LANDING = Math.PI / 6;
 const DRIFT = 220; // how far the watermark rows can move, in screen pixels
 const LONGEST_WAIT = 8000; // for a page that does not finish loading
 
@@ -34,15 +16,6 @@ const T = {
     draw: 160, drawn: 740, release: 860, impact: 1380, burst: 1440, gather: 2130,
     rings: 2480, glyphs: 2620, arrow: 2980, landed: 3100, swap: 3500, end: 3520,
 };
-
-const clamp = (v) => Math.min(1, Math.max(0, v));
-const part = (t, from, to) => clamp((t - from) / (to - from));
-const mix = (a, b, p) => a + (b - a) * p;
-const easeInOut = (p) => (p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2);
-const easeOut = (p) => 1 - (1 - p) ** 3;
-const easeOutBack = (p) => 1 + 2.4 * (p - 1) ** 3 + 1.4 * (p - 1) ** 2;
-const random = (min, max) => min + Math.random() * (max - min);
-const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
 /** Where the shot takes place on a screen of this size. `scale` turns logo pixels into screen pixels. */
 function plan(width, height) {
@@ -135,31 +108,6 @@ function place(f, t, stage, logo) {
     };
 }
 
-// The arrow points right along x, with its middle at 0.
-function arrowBack(c) { // feathers and shaft, up to the middle
-    c.beginPath();
-    c.moveTo(-194.5, -30); c.lineTo(-147.5, -30); c.lineTo(-132, -14.5); c.lineTo(3, -14.5);
-    c.quadraticCurveTo(14, 0, 3, 15.2);
-    c.lineTo(-132, 15.2); c.lineTo(-147.5, 30); c.lineTo(-194.5, 30); c.lineTo(-165, 0);
-    c.fill();
-}
-function arrowFront(c, from = 0) { // shaft and head, from the middle to the tip
-    c.fillRect(from, -14.5, 160 - from, 29.5);
-    c.beginPath();
-    c.moveTo(157, -29); c.lineTo(194.5, 0); c.lineTo(157, 29);
-    c.fill();
-}
-
-function target(c) {
-    RINGS.forEach(([color, radius, width]) => {
-        c.strokeStyle = COLORS[color];
-        c.lineWidth = width;
-        c.beginPath(); c.arc(0, 0, radius, 0, Math.PI * 2); c.stroke();
-    });
-    c.fillStyle = COLORS.blue;
-    c.beginPath(); c.arc(0, 0, 25.5, 0, Math.PI * 2); c.fill();
-}
-
 /** The rings again, drawn on like an arc in a plot: p from 0 to 1. */
 function sweepTarget(c, p) {
     RINGS.forEach(([color, radius, width], i) => {
@@ -171,34 +119,6 @@ function sweepTarget(c, p) {
     });
     c.fillStyle = COLORS.blue;
     c.beginPath(); c.arc(0, 0, 25.5 * Math.max(0, easeOutBack(part(p, 0.5, 1))), 0, Math.PI * 2); c.fill();
-}
-
-function drawBow(c, pull, stringX, holding) {
-    const tipX = mix(172, 118, pull);
-    const tipY = mix(140, 116, pull);
-    c.lineCap = 'round';
-    c.lineJoin = 'round';
-    c.strokeStyle = SLATE;
-    c.lineWidth = 5;
-    c.beginPath(); c.moveTo(tipX, -tipY); c.lineTo(stringX, 0); c.lineTo(tipX, tipY); c.stroke();
-    c.strokeStyle = '#334155';
-    c.lineWidth = 12;
-    [-1, 1].forEach((side) => {
-        c.beginPath();
-        c.moveTo(GRIP, 0);
-        c.bezierCurveTo(GRIP + 12, side * 60, tipX + 62, side * (tipY - 32), tipX, side * tipY);
-        c.stroke();
-    });
-    c.lineWidth = 19;
-    c.beginPath(); c.moveTo(GRIP + 1, -20); c.lineTo(GRIP + 1, 20); c.stroke();
-    if (holding) {
-        c.save();
-        c.translate(stringX + NOCK, 0);
-        c.scale(SHOT_SCALE, SHOT_THICKNESS);
-        c.fillStyle = COLORS.black;
-        arrowBack(c); arrowFront(c);
-        c.restore();
-    }
 }
 
 /** Rows of recent publications and projects, drawn once: [rows that drift left, rows that drift right]. */
@@ -459,11 +379,8 @@ function drawLogo(c, t, image) {
 
 const root = document.documentElement;
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-let stop = null; // ends the animation that is playing
 
-/** `withWorks`: show the publications and projects in the background. */
-function play(withWorks) {
-    stop?.();
+function play() {
     const canvas = document.createElement('canvas');
     const c = canvas.getContext('2d');
     if (!c) return;
@@ -488,11 +405,10 @@ function play(withWorks) {
     let start;
     let last = 0;
     let held = 0;
-    stop = () => {
+    const stop = () => {
         cancelAnimationFrame(frame);
         canvas.remove();
         root.classList.remove('logo-intro');
-        stop = null;
     };
     const ready = () => {
         if (document.readyState === 'loading') return false; // also covers the styles, see Base.astro
@@ -534,32 +450,18 @@ function play(withWorks) {
         if (t >= T.end || (t >= T.burst && !(ready() && image?.naturalWidth))) { stop(); return; }
         last = t;
         draw(t, age);
-        if (withWorks) marks ??= watermark(stage); // after the first frame, so that one comes as early as possible
+        marks ??= watermark(stage); // after the first frame, so that one comes as early as possible
         frame = requestAnimationFrame(tick);
     };
     draw(0, 0);
     frame = requestAnimationFrame(tick);
 }
 
-// On load: with the watermark on the first page of a visit, without it after a click on the logo of another page.
-const SEEN = 'logo-intro';
-const CLICKED = 'logo-clicked';
+// Only on the first page of a visit. After a click on the logo of another page, logo-click.js plays on the home page;
+// "logo-wait" hides the logo until then.
 try {
-    const first = !sessionStorage.getItem(SEEN);
-    const clicked = sessionStorage.getItem(CLICKED);
-    sessionStorage.setItem(SEEN, '1');
-    sessionStorage.removeItem(CLICKED);
-    if ((first || (clicked && 'home' in root.dataset)) && !calm.matches) play(first);
+    const first = !sessionStorage.getItem('logo-intro');
+    sessionStorage.setItem('logo-intro', '1');
+    if (first && !calm.matches) play();
+    else if (sessionStorage.getItem('logo-clicked') && 'home' in root.dataset && !calm.matches) root.classList.add('logo-wait');
 } catch { /* storage is blocked: show the page without the animation */ }
-
-// On the home page a click plays it in place. On other pages the link opens the home page, where it plays.
-document.addEventListener('click', (e) => {
-    if (!e.target.closest?.('[data-logo]') || calm.matches || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if (!('home' in root.dataset)) {
-        try { sessionStorage.setItem(CLICKED, '1'); } catch { /* storage is blocked */ }
-        return;
-    }
-    e.preventDefault();
-    window.scrollTo({ top: 0 });
-    play(false);
-});

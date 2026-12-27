@@ -3,6 +3,7 @@ import projects from '../data/projects.json';
 import conferences from '../data/publications/conferences.json';
 import journals from '../data/publications/journals.json';
 import code from '../scripts/logo-intro.js?raw';
+import shapes from '../scripts/logo-shapes.js?raw';
 
 /** Newest work, shown faintly behind the logo animation: [label, title]. Read from the same JSON files as the pages. */
 const short = (title) => (title.length > 120 ? `${title.slice(0, 117).trimEnd()}...` : title);
@@ -19,4 +20,4 @@ const works = [];
 while (lists.some((l) => l.length)) works.push(...lists[0].splice(0, 2), ...lists[1].splice(0, 1), ...lists[2].splice(0, 1));
 
 /** The animation as one small script to put inside the page, so it starts without waiting for another file. */
-export const logoIntro = minifySync('logo-intro.js', `((works) => {${code}})(${JSON.stringify(works)})`).code.replaceAll('</', '<\\/');
+export const logoIntro = minifySync('logo-intro.js', `((works) => {${shapes.replace(/^export /gm, '')}\n${code}})(${JSON.stringify(works)})`).code.replaceAll('</', '<\\/');
