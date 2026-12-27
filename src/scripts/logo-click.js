@@ -21,7 +21,10 @@ const path = (p) => ({
     angle: Math.atan(Math.tan(AIM) + (2 * DROP * p) / RANGE),
 });
 
-// Milliseconds from the start.
+// How fast it plays: 1 takes 3.7 seconds, 1.9 just under 2 seconds.
+const SPEED = 1.9;
+
+// Milliseconds from the start, at speed 1.
 const T = { draw: 250, drawn: 1000, release: 1150, impact: 1750, target: 2450, arrow: 2880, landed: 3080, swap: 3350, end: 3700 };
 
 /** One flying letter: where it starts (logo pixels) and how it moves (screen pixels per second). */
@@ -234,7 +237,7 @@ function play() {
     };
     const tick = (now) => {
         start ??= now;
-        const t = now - start;
+        const t = (now - start) * SPEED;
         if (t >= T.end) { stop(); return; }
         const box = image.getBoundingClientRect();
         const scale = box.width / LOGO.width;

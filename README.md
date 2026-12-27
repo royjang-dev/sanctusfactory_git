@@ -57,7 +57,7 @@ This shrinks the picture, saves it in `public/media/` and prints the address to 
 There are two versions, both ending in the header logo:
 
 - `src/scripts/logo-intro.js`: over the whole page, once per visit, on the first page that opens. It starts first and the page loads behind it. The faint titles in the background are the newest conference papers, journal papers and projects from the JSON files; they update by themselves (`src/lib/logo-intro.js` sets how many).
-- `src/scripts/logo-click.js`: small, in the header, when the logo is clicked.
+- `src/scripts/logo-click.js`: small, in the header, when the logo is clicked. `SPEED` in that file sets how fast it plays.
 
 Timing (`T`) is at the top of each file. Colours and shapes are in `src/scripts/logo-shapes.js`; they match `public/img/logo.png`, so update them if the logo image changes. Visitors who turned off animations in their system settings see the normal logo.
 
