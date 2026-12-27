@@ -1,5 +1,4 @@
 ---
-import sharp from 'sharp';
 import Rich from '../components/Rich.astro';
 import Thumb from '../components/Thumb.astro';
 import alumni from '../data/alumni.json';
@@ -23,16 +22,10 @@ const featured = (posts, limit, paper) =>
 	posts.filter((p) => p.featured).sort((a, b) => b.id - a.id).slice(0, limit)
 		.map((post) => ({ post, paper, href: `${paper ? '/publications/papers/' : '/news/'}${post.id}/` }));
 const latest = [...featured(news, 2, false), ...featured(paperNews, 6, true)];
-
-// Banner photos narrower than the 2.15:1 frame get faded sides (.photo-zone-narrow).
-const banners = await Promise.all(home.banners.map(async (banner) => {
-	const { width, height } = await sharp(`public${banner.image}`).metadata();
-	return { ...banner, narrow: width / height < 2 };
-}));
 const delay = (i, step = 90) => `transition-delay: ${i * step}ms`;
 ---
 <Base nav="home">
-	{/* Lab intro on the left, large banner photo on the right over a soft gradient (.photo-zone in site.css). */}
+	{/* Lab intro on the left, large banner photo on the right. */}
 	<section data-slider class="relative overflow-hidden bg-gradient-to-b from-brand-50 via-white to-white" aria-roledescription="carousel">
 		<div class="mx-auto grid w-full max-w-[1500px] items-center gap-8 px-5 py-8 sm:px-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] lg:gap-12 lg:py-10">
 			<div>
@@ -53,16 +46,12 @@ const delay = (i, step = 90) => `transition-delay: ${i * step}ms`;
 			</div>
 
 			<div class="relative w-full">
-				<div class="photo-zone">
-					<div class="relative aspect-[2.15/1] overflow-hidden rounded-2xl">
-						{banners.map((banner, i) => (
-						<div data-slide class:list={['absolute inset-0 transition-opacity duration-1000', i ? 'opacity-0' : 'opacity-100']}>
-							{/* A blurred copy fills the sides when a photo is narrower than the frame. */}
-							<img src={url(banner.image)} alt="" aria-hidden="true" class="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl" loading={i ? 'lazy' : 'eager'}>
-							<img src={url(banner.image)} alt={banner.alt} class:list={['relative mx-auto h-full object-cover', banner.narrow ? 'photo-zone-narrow w-auto' : 'w-full']} loading={i ? 'lazy' : 'eager'}>
-						</div>
-						))}
+				<div class="relative aspect-[2.15/1] overflow-hidden rounded-2xl">
+					{home.banners.map((banner, i) => (
+					<div data-slide class:list={['absolute inset-0 transition-opacity duration-1000', i ? 'opacity-0' : 'opacity-100']}>
+						<img src={url(banner.image)} alt={banner.alt} class="h-full w-full object-cover object-bottom" loading={i ? 'lazy' : 'eager'}>
 					</div>
+					))}
 				</div>
 				{home.banners.length > 1 && (
 				<div class="mt-4 flex items-center justify-center gap-4">
