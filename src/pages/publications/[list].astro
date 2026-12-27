@@ -32,7 +32,7 @@ const button = 'rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-sla
 			<span class="mr-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Topic</span>
 			<button type="button" data-tag="" aria-pressed="true" class={button}>All</button>
 			{tagData.filters.map((f) => (
-			<button type="button" data-tag={f.label} data-tags={f.tags.map((t) => t.toLowerCase()).join('|')} aria-pressed="false" style={`background:${f.color}`} class="rounded-full px-3.5 py-1.5 text-sm font-semibold text-white opacity-80 transition hover:opacity-100 aria-pressed:opacity-100 aria-pressed:ring-2 aria-pressed:ring-navy-900 aria-pressed:ring-offset-1">{f.label}</button>
+			<button type="button" data-tag={f.label} data-tags={f.tags.map((t) => t.toLowerCase()).join('|')} aria-pressed="false" class={button}>{f.label}</button>
 			))}
 		</div>
 	</div>
