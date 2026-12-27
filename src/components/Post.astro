@@ -30,10 +30,9 @@ const image = cover(post);
 		)}
 		{plain(post.html) !== post.youtube && <Rich text={post.html} class="mt-8" />}
 
-		{(post.links || post.files) && (
+		{post.links && (
 		<aside class="mt-10 space-y-2 rounded-xl bg-mist p-5 text-sm">
-			{post.links?.map((link) => <p><span class="font-semibold text-slate-900">Link · </span><a href={link} target="_blank" rel="noopener" class="break-all text-brand-600 hover:underline">{link}</a></p>)}
-			{post.files?.map((file) => <p><span class="font-semibold text-slate-900">File · </span><a href={url(file.url)} class="text-brand-600 hover:underline">{file.name}</a></p>)}
+			{post.links.map((link) => <p><span class="font-semibold text-slate-900">Link · </span><a href={link} target="_blank" rel="noopener" class="break-all text-brand-600 hover:underline">{link}</a></p>)}
 		</aside>
 		)}
 

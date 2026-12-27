@@ -36,7 +36,7 @@
         {
             "title": "Physical AI",
             "text": "Exploring robot intelligence through reinforcement learning combined with large language models (LLMs).",
-            "image": "/img/topics/physical-ai.jpg",
+            "image": "/media/home/physical-ai.webp",
             "color": "red",
             "link": "/research/"
         }

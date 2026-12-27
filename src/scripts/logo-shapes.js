@@ -15,13 +15,13 @@ export const SHOT_SCALE = 0.75; // the arrow is a little smaller next to the bow
 export const SHOT_THICKNESS = SHOT_SCALE * 0.72; // and slimmer than the one in the logo
 export const NOCK = 165 * SHOT_SCALE; // from the middle of the arrow to the string
 export const TIP = 194.5 * SHOT_SCALE; // from the middle of the arrow to its tip
-export const GRIP = 262; // positions along the axis of the bow
+const GRIP = 262; // positions along the axis of the bow
 export const STRING_REST = 165;
 export const STRING_DRAWN = 15;
 export const AIM = -Math.PI / 4; // the bow and the launch point up to the right, like the arrow in the logo
 export const LANDING = Math.PI / 6;
 
-export const clamp = (v) => Math.min(1, Math.max(0, v));
+const clamp = (v) => Math.min(1, Math.max(0, v));
 export const part = (t, from, to) => clamp((t - from) / (to - from));
 export const mix = (a, b, p) => a + (b - a) * p;
 export const easeInOut = (p) => (p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2);

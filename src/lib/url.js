@@ -6,7 +6,7 @@ export const url = (path) => (path && path.startsWith('/') && !path.startsWith('
 /** The same for every link and image inside a piece of HTML. */
 export const html = (text) => (text ?? '').replace(/(\s(?:href|src)=")\/(?!\/)/g, `$1${base}/`);
 
-export const isExternal = (link) => /^https?:\/\//.test(link ?? '');
+const isExternal = (link) => /^https?:\/\//.test(link ?? '');
 
 /** Attributes for a link that may lead to another site. */
 export const linkTo = (link) => (isExternal(link) ? { href: link, target: '_blank', rel: 'noopener' } : { href: url(link) });

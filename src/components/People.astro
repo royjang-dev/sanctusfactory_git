@@ -1,5 +1,6 @@
 ---
 /** People in groups: photo cards, or a plain list when nobody in the group has a photo. */
+import { small } from '../lib/media.js';
 import { initials } from '../lib/text.js';
 import { url } from '../lib/url.js';
 
@@ -20,7 +21,7 @@ const { groups, place = 'Now' } = Astro.props;
 			<li class="card flex gap-5 p-5">
 				<div class="h-32 w-28 shrink-0 overflow-hidden rounded-xl bg-mist sm:h-36 sm:w-32">
 					{p.photo
-						? <img src={url(p.photo)} alt={p.name} class="h-full w-full object-cover" loading="lazy">
+						? <img src={url(small(p.photo))} alt={p.name} class="h-full w-full object-cover" loading="lazy">
 						: <span class="flex h-full w-full items-center justify-center text-2xl font-bold text-brand-600">{initials(p.name)}</span>}
 				</div>
 				<div class="min-w-0 py-1">

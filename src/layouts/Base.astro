@@ -29,7 +29,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 	<meta name="theme-color" content="#ffffff">
 	<script is:inline>document.documentElement.classList.add('js')</script>
 	<link rel="preload" as="style" href={css}>
-	<slot name="head" />
 </head>
 <body class="min-h-screen">
 {/* The logo animation comes first and is part of the page, so it starts at once while the styles, fonts and photos load behind it. That is also why the stylesheet is here and not in the head: there it would hold back the first frame. The short script after it makes every browser wait for the styles before showing the page itself. */}

@@ -1,0 +1,7 @@
+---
+import PostList from '../../../components/PostList.astro';
+import { boards, listPaths } from '../../../lib/boards.js';
+
+export const getStaticPaths = () => listPaths(boards.papers);
+---
+<PostList board={boards.papers} {...Astro.props} />

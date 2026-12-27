@@ -5,18 +5,15 @@
 @import 'tailwindcss';
 @import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 
-
 @theme {
     --font-sans: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', ui-sans-serif, system-ui, sans-serif;
     /* Fresh green (close to the green ring of the U-AIM logo) on white; logo red and blue as small accents. */
     --color-brand-50: #f1f8ef;
     --color-brand-100: #e1f1dc;
     --color-brand-200: #bfe2b5;
-    --color-brand-300: #8fcf7e;
     --color-brand-500: #14a800;
     --color-brand-600: #108a00;
     --color-brand-700: #0b6b00;
-    --color-navy-800: #0f2e0b;
     --color-navy-900: #001e00;
     --color-ink: #001e00;
     --color-mist: #f7faf6;
@@ -65,10 +62,6 @@
     .rich th, .rich td { @apply border border-slate-200 px-3 py-2 align-top; }
     .rich th { @apply bg-mist font-semibold; }
 
-
-}
-
-@layer components {
     [data-header].is-scrolled { @apply shadow-[0_6px_24px_-12px_rgba(0,30,0,0.18)]; }
     /* The header logo is hidden while an animation draws it (scripts/logo-intro.js) or is about to (scripts/logo-click.js; if that cannot run, the logo comes back). */
     .logo-intro [data-logo] img { opacity: 0; }
