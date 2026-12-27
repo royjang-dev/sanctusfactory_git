@@ -1,7 +1,7 @@
 // Animated header logo. Over a light plotting grid a bow is drawn, the arrow flies along a curve and hits the target,
 // which bursts into random letters (A to Z). The burst opens the page, the letters link up like a network and then
-// stream into the header, where the U-AIM logo forms. Plays when the home page opens, on the first page of a visit,
-// and when the logo is clicked. Drawn on a canvas over the page; clicks and scrolling go through it.
+// stream into the header, where the U-AIM logo forms. Plays once per visit, on the first page that opens. A click on
+// the logo plays it again without the watermark. Drawn on a canvas over the page; clicks and scrolling go through it.
 //
 // This file is placed inside every page by lib/logo-intro.js and runs before the rest of the page is loaded. The page
 // loads behind the animation; if it needs longer than that, the bow stays drawn until the page is ready.
@@ -18,6 +18,7 @@ const GLYPH_Y = 76;
 const GLYPH_H = 115;
 
 const SHOT_SCALE = 0.75; // the arrow is a little smaller next to the bow and target
+const SHOT_THICKNESS = SHOT_SCALE * 0.72; // and slimmer than the one in the logo
 const NOCK = 165 * SHOT_SCALE; // from the middle of the arrow to the string
 const TIP = 194.5 * SHOT_SCALE; // from the middle of the arrow to its tip
 const GRIP = 262; // positions along the axis of the bow
@@ -193,7 +194,7 @@ function drawBow(c, pull, stringX, holding) {
     if (holding) {
         c.save();
         c.translate(stringX + NOCK, 0);
-        c.scale(SHOT_SCALE, SHOT_SCALE);
+        c.scale(SHOT_SCALE, SHOT_THICKNESS);
         c.fillStyle = COLORS.black;
         arrowBack(c); arrowFront(c);
         c.restore();
@@ -331,7 +332,7 @@ function drawShot(c, t, stage, age) {
             c.save();
             c.translate(a.x, a.y);
             c.rotate(a.angle + stuck);
-            c.scale(scale * SHOT_SCALE * (1 + 0.12 * Math.sin(Math.PI * p)), scale * SHOT_SCALE);
+            c.scale(scale * SHOT_SCALE * (1 + 0.12 * Math.sin(Math.PI * p)), scale * SHOT_THICKNESS);
             c.fillStyle = COLORS.black;
             arrowBack(c); arrowFront(c);
             c.restore();
@@ -460,7 +461,8 @@ const root = document.documentElement;
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 let stop = null; // ends the animation that is playing
 
-function play() {
+/** `withWorks`: show the publications and projects in the background. */
+function play(withWorks) {
     stop?.();
     const canvas = document.createElement('canvas');
     const c = canvas.getContext('2d');
@@ -532,22 +534,32 @@ function play() {
         if (t >= T.end || (t >= T.burst && !(ready() && image?.naturalWidth))) { stop(); return; }
         last = t;
         draw(t, age);
-        marks ??= watermark(stage); // after the first frame, so that one comes as early as possible
+        if (withWorks) marks ??= watermark(stage); // after the first frame, so that one comes as early as possible
         frame = requestAnimationFrame(tick);
     };
     draw(0, 0);
     frame = requestAnimationFrame(tick);
 }
 
-// On load: on the home page, and on the first page of a visit.
-let first = false;
-try { first = !sessionStorage.getItem('logo-intro'); sessionStorage.setItem('logo-intro', '1'); } catch { /* storage is blocked */ }
-if ((first || 'home' in root.dataset) && !calm.matches) play();
+// On load: with the watermark on the first page of a visit, without it after a click on the logo of another page.
+const SEEN = 'logo-intro';
+const CLICKED = 'logo-clicked';
+try {
+    const first = !sessionStorage.getItem(SEEN);
+    const clicked = sessionStorage.getItem(CLICKED);
+    sessionStorage.setItem(SEEN, '1');
+    sessionStorage.removeItem(CLICKED);
+    if ((first || (clicked && 'home' in root.dataset)) && !calm.matches) play(first);
+} catch { /* storage is blocked: show the page without the animation */ }
 
-// On the home page a click replays it in place. On other pages the link opens the home page, where it plays.
+// On the home page a click plays it in place. On other pages the link opens the home page, where it plays.
 document.addEventListener('click', (e) => {
-    if (!e.target.closest?.('[data-logo]') || !('home' in root.dataset) || calm.matches || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!e.target.closest?.('[data-logo]') || calm.matches || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!('home' in root.dataset)) {
+        try { sessionStorage.setItem(CLICKED, '1'); } catch { /* storage is blocked */ }
+        return;
+    }
     e.preventDefault();
     window.scrollTo({ top: 0 });
-    play();
+    play(false);
 });
