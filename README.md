@@ -79,7 +79,3 @@ On GitHub, **Settings → Pages → Source** must be **GitHub Actions** (one tim
 To use the lab's own domain: enter it in **Settings → Pages → Custom domain**, set `"domain"` in `src/data/site.json` to the same name, and point the domain's DNS at GitHub Pages ([guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site)).
 
 Addresses of the old site (`family.php`, `bbs/board.php?bo_table=media&wr_id=143`, ...) still lead to the matching new pages: see `legacy-redirects.json` and `src/pages/bbs/`.
-
-## The earlier Laravel version
-
-The branch `laravel` holds the earlier version of this site (PHP and MySQL).
