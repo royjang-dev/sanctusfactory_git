@@ -32,7 +32,7 @@ const button = 'rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-sla
 			<span class="mr-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Topic</span>
 			<button type="button" data-tag="" aria-pressed="true" class={button}>All</button>
 			{tagData.filters.map((f) => (
-			<button type="button" data-tag={f.label} data-tags={f.tags.map((t) => t.toLowerCase()).join('|')} aria-pressed="false" class={button}>{f.label}</button>
+			<button type="button" data-tag={f.label} data-tags={f.tags.map((t) => t.toLowerCase()).join('|')} aria-pressed="false" class:list={[button, 'group inline-flex items-center gap-2 aria-pressed:bg-(--topic)']} style={`--topic: ${f.color}`}><span class="h-2 w-2 rounded-full bg-(--topic) group-aria-pressed:bg-white" aria-hidden="true"></span>{f.label}</button>
 			))}
 		</div>
 	</div>

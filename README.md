@@ -14,7 +14,7 @@ Edit the files in `src/data/`, on GitHub (open the file, press the pencil, commi
 | Professor | `professor.json` |
 | Members, research associate professor, visiting students, alumni | `members.json`, `research-associate-professor.json`, `visiting-students.json`, `alumni.json` |
 | Publications (numbers are added automatically) | `publications/*.json` |
-| Topic filters | `publication-tags.json` |
+| Topic filters and the colors of the topic labels | `publication-tags.json` |
 | Research areas, projects, software, demo videos, links | `research.json`, `projects.json`, `software.json`, `demo-videos.json`, `related-links.json` |
 | Lectures | `lectures.json` |
 | Address, phone, own domain, intranet link | `site.json` |
@@ -33,6 +33,8 @@ Example: a news post. `id` is the number in the address, so use one that is not 
     "html": "<p>Text of the post.</p>"
 }
 ```
+
+A publication whose `venue` says "Oral" or "Spotlight" gets that label next to the conference name automatically.
 
 Example: an announcement in `popups.json`.
 

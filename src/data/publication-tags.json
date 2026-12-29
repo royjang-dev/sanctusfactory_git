@@ -2,12 +2,14 @@
     "filters": [
         {
             "label": "Physical AI",
+            "color": "#2f8540",
             "tags": [
                 "Physical AI"
             ]
         },
         {
             "label": "Multimodal AI & LLM",
+            "color": "#1a7bbd",
             "tags": [
                 "Multimodal AI & LLM",
                 "Multimodal AI",
@@ -16,6 +18,7 @@
         },
         {
             "label": "Diffusion & 3D Vision",
+            "color": "#8a5be0",
             "tags": [
                 "Diffusion & 3D Vision",
                 "Diffusion",
@@ -25,6 +28,7 @@
         },
         {
             "label": "Audio & Sound",
+            "color": "#cc3f7f",
             "tags": [
                 "Audio & Sound",
                 "Audio",

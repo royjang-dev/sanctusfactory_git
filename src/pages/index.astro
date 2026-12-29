@@ -1,21 +1,16 @@
 ---
 import Rich from '../components/Rich.astro';
 import Thumb from '../components/Thumb.astro';
-import alumni from '../data/alumni.json';
 import home from '../data/home.json';
-import members from '../data/members.json';
 import news from '../data/news.json';
 import paperNews from '../data/paper-news.json';
 import popups from '../data/popups.json';
 import Base from '../layouts/Base.astro';
 import { cover } from '../lib/boards.js';
 import { small } from '../lib/media.js';
-import { allPublications } from '../lib/publications.js';
 import { excerpt } from '../lib/text.js';
 import { linkTo, url } from '../lib/url.js';
 
-const count = (groups) => groups.reduce((n, g) => n + g.people.length, 0);
-const stats = { Publications: allPublications.length, Members: count(members), Alumni: count(alumni) };
 const colors = { green: 'bg-aim-green', blue: 'bg-aim-blue', red: 'bg-aim-red' };
 
 // Posts marked "featured": the newest two from News and six from Papers.
@@ -41,9 +36,6 @@ const delay = (i, step = 90) => `transition-delay: ${i * step}ms`;
 					<a href={url('/research/')} class="btn-primary">Explore our research</a>
 					<a href={url('/publications/international/')} class="more-btn">Publications</a>
 				</div>
-				<dl class="mt-7 flex flex-wrap gap-x-10 gap-y-3 border-t border-brand-100 pt-5">
-					{Object.entries(stats).map(([label, n]) => <div><dt class="text-[13px] text-slate-500">{label}</dt><dd class="text-2xl font-bold text-ink">{n.toLocaleString('en-US')}+</dd></div>)}
-				</dl>
 			</div>
 
 			<div class="relative w-full">
@@ -79,7 +71,6 @@ const delay = (i, step = 90) => `transition-delay: ${i * step}ms`;
 				</div>
 				<div>
 					<p class="whitespace-pre-line text-[16px] leading-[1.85]">{home.intro.text}</p>
-					{home.intro.link && <a {...linkTo(home.intro.link)} class="link-arrow mt-6 text-[15px]">{home.intro.link.includes('youtube') ? 'Watch the lab introduction' : 'Learn more'} <span aria-hidden="true">→</span></a>}
 				</div>
 			</div>
 		</div>
