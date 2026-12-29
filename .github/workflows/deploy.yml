@@ -40,11 +40,11 @@ jobs:
     needs: views
     if: ${{ !cancelled() && (needs.views.result == 'success' || github.event_name != 'schedule') }}
     runs-on: ubuntu-latest
+    env:
+      VIEW_COUNTS: ${{ needs.views.outputs.counts }}
     steps:
       - uses: actions/checkout@v7
       - uses: withastro/action@v6
-        env:
-          VIEW_COUNTS: ${{ needs.views.outputs.counts }}
 
   publish:
     needs: build
