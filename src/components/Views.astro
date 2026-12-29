@@ -1,0 +1,12 @@
+---
+/** View count of a post. Stays hidden until src/scripts/views.js has the number. */
+import site from '../data/site.json';
+
+const { board, post, label = false, class: className } = Astro.props;
+---
+{board.views && site.viewCounter.url && (
+<span hidden data-views={post.id} class:list={['views', className]}>
+	<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
+	<span data-views-number></span><span class:list={[!label && 'sr-only']}>views</span>
+</span>
+)}
