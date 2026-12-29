@@ -115,11 +115,44 @@ if (list) {
     if (location.search) apply(read());
 }
 
-// Home page announcements: shown between their two dates until the visitor closes them.
-const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-document.querySelectorAll('[data-popup]').forEach((popup) => {
+// Home page announcements (popups.json), shown between their two dates, one after the other. "닫기" closes one until the
+// next visit, "오늘 더 이상 보지 않기" until tomorrow.
+const now = new Date();
+const today = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const waiting = [...document.querySelectorAll('[data-popup]')].filter(({ dataset: d }) => (
+    today >= d.from && today <= d.until && localStorage.getItem(`popup-${d.popup}`) !== today && !sessionStorage.getItem(`popup-${d.popup}`)
+));
+const openNext = () => {
+    const popup = waiting.shift();
+    if (!popup) return;
     const key = `popup-${popup.dataset.popup}`;
-    if (today < popup.dataset.from || today > popup.dataset.until || localStorage.getItem(key) === today) return;
-    popup.hidden = false;
-    popup.querySelector('[data-popup-close]').addEventListener('click', () => { popup.hidden = true; localStorage.setItem(key, today); });
-});
+    const media = popup.querySelector('[data-popup-media]');
+    let player;
+    if (media) {
+        const moving = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        player = media.querySelector('template').content.firstElementChild.cloneNode(true);
+        if (player.dataset.src) player.src = player.dataset.src + (moving ? '&autoplay=1' : '');
+        else Object.assign(player, { muted: true, autoplay: moving });
+        media.append(player);
+    }
+    popup.querySelector('[data-popup-today]').addEventListener('click', () => { localStorage.setItem(key, today); popup.close(); });
+    popup.querySelector('[data-popup-close]').addEventListener('click', () => popup.close());
+    popup.addEventListener('click', (e) => { if (e.target === popup) popup.close(); }); // outside the window
+    popup.addEventListener('close', () => { // also after the Esc key
+        sessionStorage.setItem(key, '1');
+        player?.remove(); // stops the video
+        openNext();
+    }, { once: true });
+    popup.showModal();
+    popup.focus(); // not the video, so that Esc closes the window
+};
+// The logo animation of a first visit comes first; it takes the class away when it ends.
+const page = document.documentElement;
+if (waiting.length && page.classList.contains('logo-intro')) {
+    const intro = new MutationObserver(() => {
+        if (page.classList.contains('logo-intro')) return;
+        intro.disconnect();
+        openNext();
+    });
+    intro.observe(page, { attributeFilter: ['class'] });
+} else openNext();

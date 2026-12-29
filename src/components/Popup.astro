@@ -1,0 +1,36 @@
+---
+/** One announcement from popups.json: a video, a picture, text or a mix. Opened by scripts/site.js. */
+import { linkTo, url } from '../lib/url.js';
+import Rich from './Rich.astro';
+
+const { popup: p } = Astro.props;
+// Videos start without sound, because browsers block videos that start with sound.
+const embed = p.youtube && `https://www.youtube-nocookie.com/embed/${p.youtube}?rel=0&playsinline=1&mute=1`;
+const hasText = p.html || p.link;
+---
+<dialog tabindex="-1" data-popup={`${p.from}-${p.until}-${p.title}`} data-from={p.from} data-until={p.until} aria-label={p.title} class:list={['m-auto max-h-[92dvh] outline-none max-w-none flex-col overflow-hidden rounded-2xl bg-white shadow-2xl backdrop:bg-ink/60 open:flex', p.youtube || p.video ? 'w-[min(880px,calc(100vw-2rem),calc((100dvh-11rem)*16/9))]' : 'w-[min(520px,calc(100vw-2rem))]']}>
+	<h2 class="shrink-0 px-5 py-3.5 text-base font-bold sm:px-6 sm:text-lg">{p.title}</h2>
+	<div class="min-h-0 flex-1 overflow-y-auto">
+		{/* The video is loaded only when the announcement opens. */}
+		{(p.youtube || p.video) && (
+		<div data-popup-media class="aspect-video bg-black">
+			<template>
+				{p.youtube
+					? <iframe data-src={embed} title={p.title} class="h-full w-full" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+					: <video src={url(p.video)} class="h-full w-full" controls muted loop playsinline></video>}
+			</template>
+		</div>
+		)}
+		{p.image && <img src={url(p.image)} alt={p.title} loading="lazy" class="h-auto w-full">}
+		{hasText && (
+		<div class="px-5 py-4 sm:px-6">
+			<Rich text={p.html} class="text-[15px]" />
+			{p.link && <a {...linkTo(p.link)} class="btn-primary mt-3">{p.linkText ?? '자세히 보기'}</a>}
+		</div>
+		)}
+	</div>
+	<div lang="ko" class="grid shrink-0 grid-cols-2 divide-x divide-slate-200 border-t border-slate-200 text-[14px] sm:text-[15px]">
+		<button type="button" data-popup-today class="px-3 py-3.5 -outline-offset-2 text-slate-600 transition hover:bg-mist">오늘 더 이상 보지 않기</button>
+		<button type="button" data-popup-close class="px-3 py-3.5 -outline-offset-2 font-semibold text-brand-600 transition hover:bg-brand-50">닫기</button>
+	</div>
+</dialog>

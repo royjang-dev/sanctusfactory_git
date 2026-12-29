@@ -1,5 +1,5 @@
 ---
-import Rich from '../components/Rich.astro';
+import Popup from '../components/Popup.astro';
 import Thumb from '../components/Thumb.astro';
 import home from '../data/home.json';
 import news from '../data/news.json';
@@ -157,11 +157,5 @@ const delay = (i, step = 90) => `transition-delay: ${i * step}ms`;
 		</div>
 	</section>
 
-	{popups.map((p) => (
-	<aside hidden data-popup={`${p.from}-${p.until}`} data-from={p.from} data-until={p.until} aria-label={p.title} class="fixed bottom-5 right-5 z-50 max-h-[80vh] w-[min(420px,calc(100vw-2.5rem))] overflow-auto rounded-xl border border-slate-200 bg-white p-6 shadow-2xl">
-		<h2 class="pr-8 text-lg font-bold">{p.title}</h2>
-		<Rich text={p.html} class="mt-2 text-sm" />
-		<button type="button" data-popup-close class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-xl hover:bg-mist" aria-label="Close">&times;</button>
-	</aside>
-	))}
+	{popups.map((p) => <Popup popup={p} />)}
 </Base>
