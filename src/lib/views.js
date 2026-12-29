@@ -5,7 +5,10 @@ const downloads = process.env.VIEW_COUNTS ? JSON.parse(process.env.VIEW_COUNTS) 
 
 /** Views of a post: those on the old website plus those counted by GitHub. Null when there is no count to show. */
 export const views = (board, post) =>
-    board.views && downloads ? (old[board.views][post.id] ?? 0) + (downloads[`${board.views}-${post.id}`] ?? 0) : null;
+    board.views && downloads ? oldViews(board, post) + (downloads[`${board.views}-${post.id}`] ?? 0) : null;
+
+/** Views of a post on the old website. */
+export const oldViews = (board, post) => old[board.views]?.[post.id] ?? 0;
 
 /** The file whose downloads are the views of a post. */
 export const counterFile = (board, post) =>
