@@ -20,7 +20,8 @@
         {
             "title": "Physical AI",
             "text": "Exploring robot intelligence through reinforcement learning combined with large language models (LLMs).",
-            "image": "/media/home/physical-ai.webp",
+            "image": "/media/home/physical-ai-robot.webp",
+            "video": "/media/home/physical-ai.mp4",
             "color": "red",
             "link": "/research/"
         },
@@ -35,7 +36,6 @@
             "title": "Image · Video · Audio · Speech Diffusion",
             "text": "Generative diffusion models that create and edit images, video, audio and speech.",
             "image": "/media/home/image-video-speech-diffusion.webp",
-            "fit": "contain",
             "color": "green",
             "link": "/research/"
         }

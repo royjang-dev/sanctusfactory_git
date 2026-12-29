@@ -34,6 +34,8 @@ Example: a news post. `id` is the number in the address, so use one that is not 
 }
 ```
 
+A card under "What we're working on" in `home.json` can have a `"video"` (an .mp4 in `public/media/`). It plays silently in a loop; `"image"` is shown until it loads.
+
 A publication whose `venue` says "Oral" or "Spotlight" gets that label next to the conference name automatically.
 
 Example: announcements in `popups.json`. They open in a window over the home page, from the first date to the last, with the buttons "오늘 더 이상 보지 않기" (hidden until tomorrow) and "닫기" (hidden until the next visit). With more than one, the next opens when the first is closed. `[]` means no announcement.
