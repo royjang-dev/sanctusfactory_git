@@ -74,9 +74,10 @@ This shrinks the picture, saves it in `public/media/` and prints the address to 
 A static site cannot count, so GitHub does it: GitHub counts how often each file of a release is downloaded. The release [`view-counter`](../../releases/tag/view-counter) has one tiny file for every News and Activity post, and opening a post downloads its file. **Do not delete that release or its files**: the counts would be lost.
 
 - The number on the site is that count plus the views from the old website (`src/data/old-view-counts.json`).
-- `.github/workflows/deploy.yml` reads the counts and publishes them about once an hour, and adds the file for a new post by itself (`scripts/view-counter.mjs`).
-- One visitor counts once per visit for each post. Opening the site on your own PC does not count, and shows no counts.
-- GitHub switches the hourly run off after 60 days without a commit, and sends an email first. The **Actions** tab has a button to switch it on again. No views are lost in the meantime.
+- `.github/workflows/deploy.yml` reads the counts and publishes them about every 20 minutes, and adds the file for a new post by itself (`scripts/view-counter.mjs`).
+- Visitors see their own view at once: their browser adds it until the next update has it (`src/scripts/views.js`).
+- One visitor counts once in six hours for each post. Opening the site on your own PC does not count, and shows no counts.
+- GitHub switches the timed run off after 60 days without a commit, and sends an email first. The **Actions** tab has a button to switch it on again. No views are lost in the meantime.
 
 ## Logo animation
 
