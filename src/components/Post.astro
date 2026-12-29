@@ -4,17 +4,22 @@ import Page from '../layouts/Page.astro';
 import { cover } from '../lib/boards.js';
 import { excerpt, longDate, plain } from '../lib/text.js';
 import { url } from '../lib/url.js';
+import { counterFile } from '../lib/views.js';
 import Rich from './Rich.astro';
+import Views from './Views.astro';
 
 const { board, post, newer, older } = Astro.props;
 const image = cover(post);
 ---
 <Page title={post.title} heading={board.title} nav={board.nav} sideMenu={false} hideTitle description={excerpt(post.html, 160) || undefined} image={image?.startsWith('/') ? image : undefined}>
-	<article class="mx-auto max-w-3xl">
+	<article class="mx-auto max-w-3xl" data-count-view={counterFile(board, post)}>
 		<a href={url(board.base)} class="link-arrow"><span aria-hidden="true">←</span> {board.title}</a>
 		<header class="mt-6 border-b border-slate-200 pb-6">
 			<h2 class="text-3xl font-bold leading-tight tracking-tight">{post.title}</h2>
-			{post.date && <p class="mt-4 text-sm text-slate-500"><time datetime={post.date}>{longDate(post.date)}</time></p>}
+			<p class="mt-4 flex items-center gap-4 text-sm text-slate-500">
+				{post.date && <time datetime={post.date}>{longDate(post.date)}</time>}
+				<Views board={board} post={post} label />
+			</p>
 		</header>
 
 		{post.images && (
@@ -41,4 +46,5 @@ const image = cover(post);
 			<div class="sm:text-right">{older && <><p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Older</p><a href={url(`${board.base}${older.id}/`)} class="mt-1 line-clamp-2 font-medium hover:text-brand-600">{older.title}</a></>}</div>
 		</nav>
 	</article>
+	<script>import '../scripts/views.js';</script>
 </Page>

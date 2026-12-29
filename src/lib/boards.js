@@ -2,11 +2,11 @@ import activity from '../data/activity.json';
 import news from '../data/news.json';
 import paperNews from '../data/paper-news.json';
 
-/** Lists of posts that each get their own page. */
+/** Lists of posts that each get their own page. `views` is the name of the board in the view counter (lib/views.js); without it there are no counts. */
 export const boards = {
-    news: { posts: news, base: '/news/', title: 'News', nav: 'news' },
+    news: { posts: news, base: '/news/', title: 'News', nav: 'news', views: 'news' },
     papers: { posts: paperNews, base: '/publications/papers/', title: 'Papers', nav: 'publications.papers' },
-    activity: { posts: activity, base: '/family/activity/', title: 'Activity', nav: 'family.activity' },
+    activity: { posts: activity, base: '/family/activity/', title: 'Activity', nav: 'family.activity', views: 'activity' },
 };
 
 /** First picture of a post, else the thumbnail of its video. */
