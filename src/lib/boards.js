@@ -2,7 +2,7 @@ import activity from '../data/activity.json';
 import news from '../data/news.json';
 import paperNews from '../data/paper-news.json';
 
-/** Lists of posts that each get their own page. `views` is the name of the board in the view counter; without it there are no counts. */
+/** Lists of posts that each get their own page. `views` is the name of the board in the view counter (lib/views.js); without it there are no counts. */
 export const boards = {
     news: { posts: news, base: '/news/', title: 'News', nav: 'news', views: 'news' },
     papers: { posts: paperNews, base: '/publications/papers/', title: 'Papers', nav: 'publications.papers' },

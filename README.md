@@ -17,7 +17,7 @@ Edit the files in `src/data/`, on GitHub (open the file, press the pencil, commi
 | Topic filters and the colors of the topic labels | `publication-tags.json` |
 | Research areas, projects, software, demo videos, links | `research.json`, `projects.json`, `software.json`, `demo-videos.json`, `related-links.json` |
 | Lectures | `lectures.json` |
-| Address, phone, own domain, intranet link, view counter | `site.json` |
+| Address, phone, own domain, intranet link | `site.json` |
 | Main menu | `src/lib/nav.js` |
 
 Example: a news post. `id` is the number in the address, so use one that is not taken. Only `id`, `date` and `title` are required. `"featured": true` puts the post on the home page, which shows the two newest featured news posts and the six newest featured paper posts.
@@ -69,9 +69,12 @@ This shrinks the picture, saves it in `public/media/` and prints the address to 
 
 ## View counts
 
-The counts on the News and Activity posts are the only thing not stored in this repository: a static site cannot count, so they are in a small [Supabase](https://supabase.com) table (`supabase/post-views.sql`). `"viewCounter"` in `site.json` has its address and publishable key, which is meant to be public: with it a visitor can read the counts and add a view, nothing else. New posts start at 0 by themselves. One visitor counts once per visit for each post; opening the site on your own PC does not count. If Supabase does not answer, or `"url"` is empty, the site simply shows no counts.
+A static site cannot count, so GitHub does it: GitHub counts how often each file of a release is downloaded. The release [`view-counter`](../../releases/tag/view-counter) has one tiny file for every News and Activity post, and opening a post downloads its file. **Do not delete that release or its files**: the counts would be lost.
 
-A free Supabase project pauses after about a week with almost no visits. Supabase emails the account owner first; "Resume project" in its dashboard brings the counts back.
+- The number on the site is that count plus the views from the old website (`src/data/old-view-counts.json`).
+- `.github/workflows/deploy.yml` reads the counts and publishes them about once an hour, and adds the file for a new post by itself (`scripts/view-counter.mjs`).
+- One visitor counts once per visit for each post. Opening the site on your own PC does not count, and shows no counts.
+- GitHub switches the hourly run off after 60 days without a commit, and sends an email first. The **Actions** tab has a button to switch it on again. No views are lost in the meantime.
 
 ## Logo animation
 

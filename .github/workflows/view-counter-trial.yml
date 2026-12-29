@@ -1,0 +1,17 @@
+name: View counter trial
+on:
+  push:
+    branches: [claude/project-thread-nh8sju]
+permissions:
+  contents: write
+jobs:
+  views:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: node scripts/view-counter.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

@@ -13,7 +13,7 @@ const address = (n) => url(n === 1 ? base : `${base}page/${n}/`);
 const numbers = Array.from({ length: last }, (_, i) => i + 1);
 ---
 <Page title={current === 1 ? title : `${title} (page ${current})`} heading={title} nav={nav}>
-	<ul data-views-board={board.views} class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+	<ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 		{posts.map((post) => (
 		<li>
 			<a href={url(`${base}${post.id}/`)} class="card group flex h-full flex-col overflow-hidden">
@@ -38,5 +38,4 @@ const numbers = Array.from({ length: last }, (_, i) => i + 1);
 		{current < last && <a href={address(current + 1)} rel="next" class="rounded-full px-3 py-2 text-slate-600 hover:bg-slate-100" aria-label="Next">→</a>}
 	</nav>
 	)}
-	<script>import '../scripts/views.js';</script>
 </Page>

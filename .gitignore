@@ -21,6 +21,3 @@ Thumbs.db
 /public/storage
 /storage/
 /vendor/
-
-# The view counter table is part of the site.
-!/supabase/*.sql
