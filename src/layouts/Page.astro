@@ -12,11 +12,12 @@ const side = sideMenu && children.length > 1;
 ---
 <Base title={title} nav={nav} {...rest}>
 	<section class="relative overflow-hidden bg-brand-50">
-		{/* U-AIM target rings, faint, on the right */}
+		{/* U-AIM target and arrow (as in the logo), faint, on the right */}
 		<svg class="pointer-events-none absolute -right-24 top-1/2 h-[320px] w-[320px] -translate-y-1/2" viewBox="0 0 600 600" fill="none" aria-hidden="true">
 			<circle cx="300" cy="300" r="270" stroke="#c8161d" stroke-opacity=".12" stroke-width="22"/>
 			<circle cx="300" cy="300" r="180" stroke="#14a800" stroke-opacity=".16" stroke-width="22"/>
 			<circle cx="300" cy="300" r="80" fill="#0070c0" fill-opacity=".1"/>
+			<path transform="translate(300 300) rotate(-45) scale(.8)" d="M-194.5-30h47L-132-14.5H157V-29L194.5 0 157 29V15H-132L-147.5 30h-47L-165 0Z" fill="#000" fill-opacity=".16"/>
 		</svg>
 		<div class="container-x relative flex min-h-[130px] flex-col justify-center py-8">
 			<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[13px] text-slate-500">

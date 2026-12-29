@@ -23,9 +23,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 	<meta property="og:url" content={canonical}>
 	<meta property="og:image" content={new URL(url(image), Astro.site)}>
 	<meta property="og:site_name" content="U-AIM">
-	<link rel="icon" type="image/png" sizes="32x32" href={url('/img/favicon-32x32.png')}>
-	<link rel="icon" type="image/png" sizes="16x16" href={url('/img/favicon-16x16.png')}>
-	<link rel="apple-touch-icon" href={url('/img/apple-icon-180x180.png')}>
+	<link rel="icon" type="image/png" sizes="32x32" href={url('/img/icon-32.png')}>
+	<link rel="icon" type="image/png" sizes="16x16" href={url('/img/icon-16.png')}>
+	<link rel="apple-touch-icon" href={url('/img/icon-180.png')}>
 	<meta name="theme-color" content="#ffffff">
 	<script is:inline>document.documentElement.classList.add('js')</script>
 	<link rel="preload" as="style" href={css}>

@@ -9,12 +9,12 @@ Edit the files in `src/data/`, on GitHub (open the file, press the pencil, commi
 | What | File |
 | --- | --- |
 | Home page: title, notice, banner photos, cards, research centers | `home.json` |
-| Announcements on the home page (shown between two dates) | `popups.json` |
+| Popup on the home page: video, picture or text, shown between two dates | `popups.json` |
 | News, paper news, activity | `news.json`, `paper-news.json`, `activity.json` |
 | Professor | `professor.json` |
 | Members, research associate professor, visiting students, alumni | `members.json`, `research-associate-professor.json`, `visiting-students.json`, `alumni.json` |
 | Publications (numbers are added automatically) | `publications/*.json` |
-| Topic filters | `publication-tags.json` |
+| Topic filters and the colors of the topic labels | `publication-tags.json` |
 | Research areas, projects, software, demo videos, links | `research.json`, `projects.json`, `software.json`, `demo-videos.json`, `related-links.json` |
 | Lectures | `lectures.json` |
 | Address, phone, own domain, intranet link, view counter | `site.json` |
@@ -34,11 +34,26 @@ Example: a news post. `id` is the number in the address, so use one that is not 
 }
 ```
 
-Example: an announcement in `popups.json`.
+A publication whose `venue` says "Oral" or "Spotlight" gets that label next to the conference name automatically.
+
+Example: announcements in `popups.json`. They open in a window over the home page, from the first date to the last, with the buttons "오늘 더 이상 보지 않기" (hidden until tomorrow) and "닫기" (hidden until the next visit). With more than one, the next opens when the first is closed. `[]` means no announcement.
 
 ```json
-{ "title": "New students wanted", "from": "2027-01-05", "until": "2027-02-28", "html": "<p>Text of the announcement.</p>" }
+[
+    { "title": "Lab video", "from": "2027-01-05", "until": "2027-02-28", "youtube": "VIDEO_ID" },
+    {
+        "title": "신입생 모집",
+        "from": "2027-01-05",
+        "until": "2027-02-28",
+        "image": "/media/popups/recruiting-2027.webp",
+        "html": "<p>Text of the announcement.</p>",
+        "link": "/news/401/",
+        "linkText": "자세히 보기"
+    }
+]
 ```
+
+Only `title`, `from` and `until` are required; the rest can be combined. For a video that is not on YouTube, use `"video": "/media/popups/lab.mp4"` instead of `youtube` and keep the file small (under about 20 MB). Videos start without sound, because browsers block videos that start with sound.
 
 A missing comma or quote stops the build. The site then stays as it was, and the **Actions** tab on GitHub shows the file with the mistake.
 

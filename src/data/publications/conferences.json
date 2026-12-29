@@ -479,7 +479,7 @@
         "title": "Reward Generation via Large Vision-Language Model in Offline Reinforcement Learning",
         "authors": "Younghwan Lee*, Tung Luu*, Donghoon Lee, Chang D. Yoo",
         "venue": "ICASSP 2025(The International Conference on Acoustics, Speech, & Signal Processing), Oral",
-        "badge": "Oral",
+        "badge": "ICASSP 2025",
         "year": 2025,
         "tags": [
             "Physical AI"
@@ -606,6 +606,7 @@
         "title": "LI-TTA: Language Informed Test-Time Adaptation for Automatic Speech Recognition",
         "authors": "Eunseop Yoon*, Hee Suk Yoon*, John Harvill, Mark Hasegawa-Johnson, Chang D. Yoo",
         "venue": "INTERSPEECH 2024. [Oral presentation]",
+        "badge": "INTERSPEECH 2024",
         "year": 2024,
         "tags": [
             "Audio",
@@ -893,7 +894,7 @@
         "title": "Counterfactual Two-stage Debiasing for Video Corpus Moment Retrieval",
         "authors": "Sunjae Yoon, Ji Woo Hong, SooHwan Eom, Hee Suk Yoon, Eunseop Yoon, Daehyeok Kim, Junyeong Kim, Chanwoo Kim, Chang D. Yoo",
         "venue": "ICASSP 2023 (The International Conference on Acoustics, Speech, & Signal Processing), Oral",
-        "badge": "Oral",
+        "badge": "ICASSP 2023",
         "year": 2023,
         "tags": [
             "Multimodal AI"
